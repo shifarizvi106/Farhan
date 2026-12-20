@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  background: #ff6eb1;
+  color: #ffe7d1;
+  font-family: 'Edu VIC WA NT Beginner', cursive;
+  text-align: center;
+  padding: 15vh 20px;
+}
+
+.step {
+  display: none;
+}
+
+.active {
+  display: block;
+  animation: drop 0.8s ease;
+}
+
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+textarea {
+  width: 80%;
+  max-width: 450px;
+  height: 110px;
+  border-radius: 15px;
+  border: none;
+  padding: 15px;
+  font-family: inherit;
+  font-size: 16px;
+  background: #ffe7d1;
+  color: #ff6eb1;
+}
+
+button {
+  background: #ffe7d1;
+  color: #ff6eb1;
+  border: none;
+  border-radius: 20px;
+  padding: 12px 30px;
+  margin-top: 25px;
+  font-family: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+label {
+  display: block;
+  margin: 12px;
+  font-size: 18px;
+}
+
+input[type="radio"] {
+  accent-color: #ffe7d1;
+}
+
+#finish {
+  display: none;
+  opacity: 0;
+}
+
+.fade {
+  animation: fadeOut 0.7s forwards;
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<form id="quiz">
+
+<div class="step active" id="q1">
+  <h2>But first... A little questionnaire.</h2>
+  <h3>Q1. What was your first impression of me?</h3>
+  <textarea name="First impression" required></textarea>
+  <br>
+  <button type="button" onclick="next(1)">Next</button>
+</div>
+
+<div class="step" id="q2">
+  <h3>Q2. When was our first kiss and where was it?</h3>
+  <textarea name="First kiss" rows="2" required></textarea>
+  <br>
+  <button type="button" onclick="next(2)">Next</button>
+</div>
+
+<div class="step" id="q3">
+  <h3>Q3. Do you Love me?</h3>
+
+  <label><input type="radio" name="Do you love me?" value="Yes" required> Yes</label>
+  <label><input type="radio" name="Do you love me?" value="HELL FUCKING YES"> HELL FUCKING YES.</label>
+  <label><input type="radio" name="Do you love me?" value="Obviously babe"> Obviously Jaan.</label>
+  <label><input type="radio" name="Do you love me?" value="All of the above"> All of the above.</label>
+
+  <button type="button" onclick="finish()">Finish</button>
+</div>
+
+</form>
+
+<div id="finish">
+  <h2>You are now ready to see your report.</h2>
+  <button onclick="submitQuiz()">View Report ♡</button>
+  <p id="status"></p>
+</div>
+
+<script>
+function next(n) {
+  const current = document.getElementById("q" + n);
+  const field = current.querySelector("textarea");
+
+  if (field && !field.value.trim()) {
+    field.reportValidity();
+    return;
+  }
+
+  current.classList.remove("active");
+  document.getElementById("q" + (n + 1)).classList.add("active");
+}
+
+function finish() {
+  if (!document.querySelector('input[name="Do you love me?"]:checked')) {
+    alert("Sacchi Bolna Jaan");
+    return;
+  }
+
+  document.getElementById("q3").classList.add("fade");
+
+  setTimeout(() => {
+    document.getElementById("quiz").style.display = "none";
+    const message = document.getElementById("finish");
+    message.style.display = "block";
+    message.style.animation = "fadeIn 1s forwards";
+  }, 700);
+}
+
+async function submitQuiz() {
+  const button = document.querySelector("#finish button");
+  const status = document.getElementById("status");
+
+  button.disabled = true;
+  button.textContent = "Sending...";
+
+  try {
+    const response = await fetch("https://formspree.io/f/mljnpdda", {
+      method: "POST",
+      body: new FormData(document.getElementById("quiz")),
+      headers: { "Accept": "application/json" }
+    });
+
+    if (!response.ok) throw new Error();
+
+    window.location.href = "report.html";
+
+  } catch {
+    status.textContent = "Couldn't send your answers. Please try again.";
+    button.disabled = false;
+    button.textContent = "View Report.";
+  }
+}
+</script>
+
+</body>
+</html>
