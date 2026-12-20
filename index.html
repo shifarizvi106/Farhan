@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    background-color: #ff6eb1;
+    color: #ffe7d1;
+    font-family: 'Edu VIC WA NT Beginner', cursive;
+    text-align: center;
+    padding-top: 20vh;
+    animation: fadeIn 2s ease-in;
+  }
+
+  h1, p {
+    animation: fadeIn 2s ease-in;
+  }
+
+  button {
+    background: #ffe7d1;
+    color: #ff6eb1;
+    border: none;
+    border-radius: 20px;
+    padding: 14px 32px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-family: inherit;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    transition: 0.3s;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+
+  <h1>Are You Ready To View Your<br>3-Month Relationship Report?</h1>
+
+  <p>Press Start Review to get started...</p>
+
+  <button onclick="window.location.href='page2.html'">
+    Start Review
+  </button>
+
+</body>
+</html>
